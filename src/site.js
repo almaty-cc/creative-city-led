@@ -48,13 +48,14 @@ function videoButton(v, box) {
   for (const ev of ['play', 'pause', 'playing']) v.addEventListener(ev, sync);
   sync(); box.append(b);
 }
-function autoVideo(v, box, threshold = .35) {
+function freeVideo(v) { if (!v.getAttribute('src')) return; v.dataset.src = v.getAttribute('src'); autoPause(v); v.removeAttribute('src'); v.load(); }
+function autoVideo(v, box, threshold = .35, free = false) {
   v.muted = true; v.defaultMuted = true; v.playsInline = true; v.controls = false;
   trackUserPause(v);
   if (box) videoButton(v, box);
   v._io = new IntersectionObserver(([e]) => {
-    if (e.isIntersecting) { if (!off && !userPaused.has(v)) v.play().catch(() => {}); }
-    else autoPause(v);
+    if (e.isIntersecting) { if (v.dataset.src && !v.getAttribute('src')) v.src = v.dataset.src; if (!off && !userPaused.has(v)) v.play().catch(() => {}); }
+    else if (free) freeVideo(v); else autoPause(v);
   }, { threshold });
   v._io.observe(v);
 }
@@ -140,7 +141,7 @@ function renderPanels() {
       if (card.poster) { v.poster = card.poster; art.classList.add('vbox'); art.style.setProperty('--poster', `url("${card.poster}")`); }
       v.setAttribute('aria-label', card.title);
       art.append(v);
-      autoVideo(v, art);
+      autoVideo(v, art, .35, true);
     } else {
       const img = el('img'); img.src = card.src; img.alt = card.title; img.loading = 'lazy'; art.append(img);
     }

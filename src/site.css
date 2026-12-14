@@ -323,3 +323,9 @@ html:has(dialog[open]) .cursor{display:none}
 .works__skip:focus-visible{outline:2px solid var(--light);outline-offset:3px}
 .works__skip span{font-size:14px;letter-spacing:0}
 .no-motion .works__skip{display:none}
+
+/* телефон: фон WebGL потерян — показываем фирменный градиент вместо чёрного холста */
+.gl-lost .scene{visibility:hidden}
+.gl-lost body{background:radial-gradient(70% 55% at 70% 45%,rgba(15,75,230,.55),transparent 60%) fixed,radial-gradient(60% 50% at 20% 90%,rgba(43,112,255,.25),transparent 70%) fixed,var(--void)}
+/* телефон и планшет: без тяжёлых размытий под роликами и кнопками (ролики 880 × 640 и так заполняют окно) */
+@media (max-width:900px),(pointer:coarse){.vbox::before{display:none}.vbtn{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(2,5,13,.7)}}

@@ -9,7 +9,7 @@
   const gl = canvas.getContext('webgl', { antialias: false, alpha: false, depth: false, stencil: false, powerPreference: 'high-performance', preserveDrawingBuffer: false });
   if (!gl) { document.documentElement.classList.add('no-3d'); return; }
   const mobile = innerWidth < 760 || matchMedia('(pointer:coarse)').matches;
-  const DPR = Math.min(devicePixelRatio || 1, mobile ? 1.25 : 1.35);
+  const DPR = Math.min(devicePixelRatio || 1, mobile ? 1 : 1.35);
   const LRES = mobile ? .3 : .38;
 
   const VS = 'attribute vec2 p;varying vec2 vUv;void main(){vUv=p*.5+.5;gl_Position=vec4(p,0.,1.);}';
@@ -60,13 +60,21 @@
     for (let i = 0; i < n; i++) { const a = gl.getActiveUniform(p, i); u[a.name] = gl.getUniformLocation(p, a.name); }
     return { p, u };
   };
-  const PL = prog(FS_L), PG = prog(FS_G);
-  if (!PL || !PG) { document.documentElement.classList.add('no-3d'); return; }
-  const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
-  gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-
-  const tex = gl.createTexture(), fbo = gl.createFramebuffer();
+  // ресурсы GL создаются заново, если телефон отобрал контекст (нехватка памяти, браузер свёрнут)
+  let PL, PG, tex, fbo, lost = false;
+  function setup() {
+    PL = prog(FS_L); PG = prog(FS_G);
+    if (!PL || !PG) return false;
+    const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+    tex = gl.createTexture(); fbo = gl.createFramebuffer();
+    return true;
+  }
+  if (!setup()) { document.documentElement.classList.add('no-3d'); return; }
+  // контекст потерян — прячем холст (под ним фирменный градиент), восстановлен — пересобираем и рисуем
+  canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); lost = true; document.documentElement.classList.add('gl-lost'); });
+  canvas.addEventListener('webglcontextrestored', () => { if (!setup()) return; lost = false; size(); document.documentElement.classList.remove('gl-lost'); });
   let W = 1, H = 1, LW = 1, LH = 1, need = true;
   function size() {
     W = Math.round(innerWidth * DPR); H = Math.round(innerHeight * DPR);
@@ -80,7 +88,11 @@
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     need = true;
   }
-  let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(size, 120); });
+  let rz, lastW = innerWidth, lastH = innerHeight;
+  addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => {
+    if (mobile && innerWidth === lastW && Math.abs(innerHeight - lastH) < lastH * .3) return;
+    lastW = innerWidth; lastH = innerHeight; size();
+  }, 120); });
   size();
 
   //            0 суть 1 миссия 2 ядро 3 якоря 4 город 5 характер 6 голос 7 анти 8 lab 9 финал
@@ -93,7 +105,7 @@
   function frame(now) {
     requestAnimationFrame(frame);
     const dt = Math.min(.05, (now - last) / 1000);
-    if (BG.paused || document.hidden) { last = now; return; }
+    if (lost || BG.paused || document.hidden) { last = now; return; }
     // в покое — 30 кадров в секунду, при прокрутке и движении мыши — полная частота
     const idle = now - (BG.active || 0) > 900;
     if (idle && !need && !BG.still) { skip = !skip; if (skip) return; }
