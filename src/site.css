@@ -316,3 +316,10 @@ dialog.done::backdrop{background:rgba(2,5,13,.7);backdrop-filter:blur(8px)}
 .has-cursor dialog a,.has-cursor dialog button,.has-cursor dialog summary{cursor:pointer}
 .has-cursor dialog textarea{cursor:text}
 html:has(dialog[open]) .cursor{display:none}
+
+/* «Пропустить примеры»: видна всё время, пока панели едут вбок */
+.works__skip{position:absolute;z-index:5;right:var(--pad);bottom:clamp(18px,3vh,32px);height:44px;padding:0 20px;display:inline-flex;align-items:center;gap:8px;border-radius:999px;border:1px solid rgba(242,245,255,.45);background:rgba(4,11,28,.35);color:var(--light);font:700 11px var(--sans);letter-spacing:.1em;text-transform:uppercase;cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:background-color .25s,color .25s,border-color .25s}
+.works__skip:hover{background:var(--light);color:var(--ultra);border-color:var(--light)}
+.works__skip:focus-visible{outline:2px solid var(--light);outline-offset:3px}
+.works__skip span{font-size:14px;letter-spacing:0}
+.no-motion .works__skip{display:none}

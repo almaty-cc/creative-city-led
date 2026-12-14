@@ -658,6 +658,12 @@ initMotionToggle();
 initBand();
 initFrame();
 renderFilters();
+// «Пропустить примеры»: сразу к заявке, без прокрутки через все панели
+byId('worksSkip').addEventListener('click', () => {
+  const brief = byId('brief');
+  lenis ? lenis.scrollTo(brief, { immediate: true }) : brief.scrollIntoView();
+  const h = brief.querySelector('h2'); h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true });
+});
 if (motion) scenesMotion();
 renderPanels();
 refreshSelection();
