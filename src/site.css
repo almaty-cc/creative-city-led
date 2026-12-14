@@ -309,3 +309,10 @@ dialog.done::backdrop{background:rgba(2,5,13,.7);backdrop-filter:blur(8px)}
 }
 /* без анимации: работы листаются вбок вручную */
 .no-motion .works .anchors__pin{height:auto;padding:14vh 0 10vh;overflow-x:auto}
+
+/* окно «Заявка собрана» открывается в верхнем слое браузера, поверх фирменного курсора:
+   внутри окна возвращаем обычный курсор, фирменный прячем */
+.has-cursor dialog{cursor:auto}
+.has-cursor dialog a,.has-cursor dialog button,.has-cursor dialog summary{cursor:pointer}
+.has-cursor dialog textarea{cursor:text}
+html:has(dialog[open]) .cursor{display:none}
