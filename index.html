@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#02050D">
+<title>Ролики для LED-экранов Алматы · Creative City</title>
+<meta name="description" content="10-секундные ролики для LED-экранов Алматы. 2D-ролик — 40 000 ₸, ИИ-ролик — 120 000 ₸. Примерьте свой макет на реальном экране.">
+<link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="src/fonts.css">
+<link rel="stylesheet" href="src/vendor/lenis.css">
+<link rel="stylesheet" href="src/brand.css">
+<link rel="stylesheet" href="src/site.css">
+<script>try{if(localStorage.getItem('cc-motion')==='off')document.documentElement.classList.add('no-motion','motion-off')}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#brief">Перейти к заявке</a>
+<canvas class="scene" id="scene" aria-hidden="true"></canvas>
+<div class="cursor" aria-hidden="true"><i class="cursor__dot"></i><i class="cursor__ring"></i></div>
+
+<div class="loader" id="loader" aria-hidden="true">
+  <img src="assets/brand/logo-cc-white.png" alt="" width="900" height="450">
+  <span class="loader__n mono" id="loaderN">000</span>
+  <i class="loader__line"><i id="loaderBar"></i></i>
+</div>
+
+<header class="top">
+  <a class="top__logo" href="#hero" aria-label="Creative City — в начало"><img class="is-white" src="assets/brand/logo-cc-white.png" alt="" width="900" height="450"><img class="is-color" src="assets/brand/logo-cc-color.png" alt="" width="900" height="450"></a>
+  <div class="top__dock glass">
+    <span class="top__where mono" aria-hidden="true"><b id="whereN">01</b><i>/05</i><span id="whereT">Ролик</span></span>
+    <a class="top__cta" href="#brief">Заявка <span class="top__count" id="dockCount" hidden></span></a>
+  </div>
+  <i class="top__bar" id="bar" aria-hidden="true"></i>
+</header>
+
+<main>
+  <!-- 01 обложка -->
+  <section class="s hero" id="hero" data-label="Ролик" data-n="01">
+    <div class="hero__pin">
+      <div class="kicker"><span class="mono">(01)</span><span class="mono">led-ролики<span class="kicker__opt"> · creative city</span> · алматы</span></div>
+      <h1 class="hero__title" aria-label="Ваш выход на большой экран">
+        <span class="hero__line"><span>Ваш выход</span></span>
+        <span class="hero__line"><span>на большой</span></span>
+        <span class="hero__line hero__line--accent"><span>экран<i class="hero__dot" aria-hidden="true"></i></span></span>
+      </h1>
+      <div class="hero__aside">
+        <p class="hero__claim">Делаем 10-секундные ролики для LED-экранов Алматы. Оставьте заявку, а если хотите, сначала примерьте свой макет на реальном экране.</p>
+        <div class="prices" role="group" aria-label="Стоимость изготовления ролика">
+          <button class="price glass" type="button" data-format="2D" aria-pressed="false"><span class="mono">2D-ролик · 10 секунд</span><b>40&nbsp;000&nbsp;₸</b></button>
+          <button class="price glass" type="button" data-format="3D" aria-pressed="false"><span class="mono">ИИ-ролик · 10 секунд</span><b>120&nbsp;000&nbsp;₸</b></button>
+        </div>
+        <div class="hero__cta">
+          <a class="btn btn--neon" href="#brief">Заказать ролик</a>
+          <a class="hero__try" href="#tryon">или примерить макет <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="hero__scroll mono"><i></i>прокрутите</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 примерка: сразу после обложки -->
+  <section class="s tryon" id="tryon" data-label="Примерка" data-n="02" tabindex="-1">
+    <div class="wrap">
+      <div class="lab__head">
+        <div><div class="kicker"><span class="mono">(02)</span><span class="mono">примерка на экране</span></div>
+        <h2 class="h2">Ваш макет<span class="thin">на экране города</span></h2></div>
+        <p class="lab__lead">Выберите пример или загрузите свой файл — он появится на реальном LED-экране. Файл остаётся в вашем браузере.</p>
+      </div>
+      <div class="try">
+        <div class="try__stage glass">
+          <div class="try__bar">
+            <div class="seg" role="group" aria-label="Режим просмотра">
+              <button type="button" data-view="street" aria-pressed="true">На экране</button>
+              <button type="button" data-view="close" aria-pressed="false">Крупно</button>
+            </div>
+            <span class="mono try__where" id="stage-where"></span>
+          </div>
+          <div class="city-frame">
+            <div id="street-stage">
+              <img id="street-image" alt="Фото LED-экрана в Алматы" width="1600" height="900">
+              <div id="screen-layer" aria-hidden="true"></div>
+            </div>
+            <div id="close-stage" hidden></div>
+          </div>
+          <div class="try__foot">
+            <div class="try__info"><strong id="work-title"></strong><span id="work-description"></span></div>
+            <div class="try__actions">
+              <button id="try-video-play" class="btn btn--sm" type="button" hidden>Воспроизвести видео</button>
+              <button id="use-reference" class="btn btn--sm" type="button" aria-pressed="false">В заявку</button>
+            </div>
+            <p id="try-video-status" class="note" role="status" hidden></p>
+          </div>
+        </div>
+        <div class="try__side">
+          <div class="try__panel glass">
+            <div class="try__head mono"><span>(a) макет</span><button id="own-reset" class="link" type="button" hidden>вернуть пример</button></div>
+            <div class="thumbs" id="work-list" role="radiogroup" aria-label="Рекламный макет"></div>
+            <input id="own-file" type="file" accept=".jpg,.jpeg,.png,.webp,.mp4,image/jpeg,image/png,image/webp,video/mp4" hidden>
+            <p id="own-status" class="note" role="status" hidden></p>
+          </div>
+          <div class="try__panel glass">
+            <div class="try__head mono"><span>(b) led-экран</span></div>
+            <div class="places" id="place-list" role="radiogroup" aria-label="LED-экран"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- бегущие строки: основы макета, едут сами по кругу (CSS) -->
+  <div class="voice band" aria-hidden="true">
+    <div class="voice__rows">
+      <div class="vrow"><span>10 секунд</span><i></i><span>без звука</span><i></i><span>одна мысль</span><i></i><span>крупный план</span><i></i><span>контрастный текст</span><i></i></div>
+      <div class="vrow"><span>2D-ролик · 40 000 ₸</span><i></i><span>ИИ-ролик · 120 000 ₸</span><i></i><span>примерка на реальном экране</span><i></i><span>10 секунд</span><i></i></div>
+    </div>
+  </div>
+
+  <!-- 03 формат: светлая сцена -->
+  <section class="s char formats" id="formats" data-label="Формат" data-n="03" data-theme="light">
+    <div class="wrap">
+      <div class="char__head">
+        <div><div class="kicker kicker--dark"><span class="mono">(03)</span><span class="mono">формат ролика</span></div>
+        <h2 class="h2 h2--dark">2D или ИИ<span class="thin thin--blue">разница на деле</span></h2></div>
+        <p class="anti__lead">Если пока сложно выбрать, оставьте «помогите выбрать» — Creative City предложит подачу под вашу задачу.</p>
+      </div>
+      <div class="fmt">
+        <article class="fcard">
+          <div class="fcard__media vbox" style="--poster:url('assets/video/yandex-lavka.webp')">
+            <video class="fcard__video" src="assets/video/yandex-lavka.mp4" poster="assets/video/yandex-lavka.webp" muted loop playsinline preload="metadata" aria-label="Пример 2D-ролика: Яндекс Go, кешбэк до 50% на продукты из Лавки"></video>
+            <span class="fcard__chip mono">пример · Яндекс Go</span>
+          </div>
+          <div class="fcard__body">
+            <div class="fcard__top mono"><span>(01) 2D</span><span>графика и текст</span></div>
+            <h3>2D-ролик</h3>
+            <p class="fcard__price">40&nbsp;000&nbsp;₸ <small>· 10 секунд</small></p>
+            <p>Крупный объект и короткая фраза. Можно добавить один простой переход или лёгкое движение объекта.</p>
+            <p class="fcard__note">На примере: крупная плашка с кешбэком и героиня с покупками. Текст сменяется: сначала казахский, затем русский. Подходит для акции, открытия, даты и короткого предложения.</p>
+            <button class="btn fcard__btn" type="button" data-format="2D" aria-pressed="false">Выбрать 2D-ролик</button>
+          </div>
+        </article>
+        <article class="fcard">
+          <div class="fcard__media vbox" style="--poster:url('assets/video/cc-cat.webp')">
+            <video class="fcard__video" src="assets/video/cc-cat.mp4" poster="assets/video/cc-cat.webp" muted loop playsinline preload="metadata" aria-label="Пример ИИ-ролика: кот выходит из синей ниши к зрителю"></video>
+            <span class="fcard__chip mono">пример · Creative City</span>
+          </div>
+          <div class="fcard__body">
+            <div class="fcard__top mono"><span>(02) ИИ</span><span>сцена с глубиной</span></div>
+            <h3>ИИ-ролик</h3>
+            <p class="fcard__price">120&nbsp;000&nbsp;₸ <small>· 10 секунд</small></p>
+            <p>Сцена, созданная с помощью ИИ: один главный герой или объект в объёмном пространстве. Кромка ниши задаёт глубину, а объект может выходить за неё.</p>
+            <p class="fcard__note">На примере: кот выходит из синей ниши прямо к зрителю, пузыри и буква C подчёркивают глубину. Подходит, когда главная идея — сам объект и его объём.</p>
+            <button class="btn fcard__btn" type="button" data-format="3D" aria-pressed="false">Выбрать ИИ-ролик</button>
+          </div>
+        </article>
+      </div>
+      <ul class="rules mono" aria-label="Основы макета">
+        <li><b>10 секунд</b> показ без звука</li><li><b>одна мысль</b> объект, фраза или предложение</li><li><b>крупный план</b> чёткий акцент и контрастный текст</li><li><b>казахский</b> слева или сверху, русский — параллельно</li><li><b>до 2 роликов</b> на один адрес, без белого фона</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 04 работы: синяя сцена с горизонтальными панелями -->
+  <section class="s anchors works" id="works" data-label="Работы" data-n="04">
+    <div class="anchors__pin">
+      <div class="anchors__track" id="worksTrack">
+        <div class="anchors__intro">
+          <div class="kicker kicker--light"><span class="mono">(04)</span><span class="mono">рабочие примеры</span></div>
+          <h2 class="h2 anchors__h">Что вам<br>нравится?</h2>
+          <p class="anchors__lead">Отметьте кадр целиком или отдельные детали: свет из одного примера, композицию — из другого. Всё попадёт в заявку.</p>
+          <div class="wfilter" id="filters" role="group" aria-label="Фильтр примеров"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 заявка -->
+  <section class="s lab brief" id="brief" data-label="Заявка" data-n="05">
+    <div class="wrap">
+      <div class="lab__head">
+        <div><div class="kicker"><span class="mono">(05)</span><span class="mono">бриф на ролик</span></div>
+        <h2 class="h2">Расскажите<span class="thin">о задаче</span></h2></div>
+        <p class="lab__lead">Шесть коротких полей — меньше минуты. Заявка соберётся в PDF, который можно сразу отправить менеджеру в WhatsApp.</p>
+      </div>
+      <div class="bf">
+        <form id="request" class="bf__form glass" novalidate>
+          <p class="bf__legend mono"><span class="req" aria-hidden="true">*</span> — обязательное поле</p>
+          <div class="error-summary" id="error-summary" role="alert" tabindex="-1" hidden></div>
+          <fieldset class="group">
+            <legend><span class="mono">01</span> Формат</legend>
+            <div class="choices">
+              <label class="choice"><input name="format" type="radio" value="2D"><span>2D-ролик · 40&nbsp;000&nbsp;₸</span></label>
+              <label class="choice"><input name="format" type="radio" value="3D"><span>ИИ-ролик · 120&nbsp;000&nbsp;₸</span></label>
+              <label class="choice"><input name="format" type="radio" value="Помогите выбрать" checked><span>Помогите выбрать</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="group" data-field="goal">
+            <legend><span class="mono">02</span> Что рекламируем? <span class="req" aria-hidden="true">*</span><span class="sr">обязательно</span></legend>
+            <div class="choices">
+              <label class="choice"><input name="goal" type="radio" value="Акция" required><span>Акция</span></label>
+              <label class="choice"><input name="goal" type="radio" value="Открытие"><span>Открытие</span></label>
+              <label class="choice"><input name="goal" type="radio" value="Продукт или услуга"><span>Продукт или услуга</span></label>
+              <label class="choice"><input name="goal" type="radio" value="Бренд"><span>Бренд</span></label>
+              <label class="choice"><input name="goal" type="radio" value="Другое"><span>Другое</span></label>
+            </div>
+            <p class="field__error" id="goal-error"></p>
+          </fieldset>
+          <div class="field" data-field="message">
+            <label for="f-message"><span class="mono">03</span> Что зритель должен запомнить? <span class="req" aria-hidden="true">*</span></label>
+            <small id="hint">Одна фраза, которую зритель может повторить после просмотра.</small>
+            <input id="f-message" name="message" maxlength="220" required aria-describedby="hint message-error">
+            <p class="field__error" id="message-error"></p>
+          </div>
+          <div class="fields">
+            <div class="field" data-field="company">
+              <label for="f-company"><span class="mono">04</span> Компания <span class="req" aria-hidden="true">*</span></label>
+              <input id="f-company" name="company" autocomplete="organization" required maxlength="160" aria-describedby="company-error">
+              <p class="field__error" id="company-error"></p>
+            </div>
+            <div class="field"><label for="f-brand">Бренд, если отличается</label><input id="f-brand" name="brand" maxlength="160"></div>
+          </div>
+          <div class="field"><label for="f-screen">Адрес LED-экрана, если известен</label><input id="f-screen" name="screen" placeholder="Например, Назарбаева — Жамбыла" maxlength="200"></div>
+          <fieldset class="group" data-field="language">
+            <legend><span class="mono">05</span> Языковые версии <span class="req" aria-hidden="true">*</span><span class="sr">обязательно</span></legend>
+            <p class="group__hint">Казахский язык в рекламе обязателен, русский можно добавить параллельно. На один адрес принимаем не больше 2 роликов.</p>
+            <div class="choices">
+              <label class="choice"><input name="language" type="radio" value="Казахский и русский в одном ролике" required><span>Казахский и русский вместе</span></label>
+              <label class="choice"><input name="language" type="radio" value="Две отдельные версии: казахская и русская (2 ролика на адрес)"><span>Две версии: KZ и RU</span></label>
+              <label class="choice"><input name="language" type="radio" value="Нужно обсудить"><span>Нужно обсудить</span></label>
+            </div>
+            <p class="field__error" id="language-error"></p>
+          </fieldset>
+          <details class="more">
+            <summary>Добавить готовый текст, идею или материалы</summary>
+            <div class="fields">
+              <div class="field"><label for="f-ru">Текст на русском</label><textarea id="f-ru" name="ru" maxlength="700" rows="2"></textarea></div>
+              <div class="field"><label for="f-kk">Текст на казахском</label><textarea id="f-kk" name="kk" maxlength="700" rows="2"></textarea></div>
+              <div class="field"><label for="f-idea">Своя идея для кадра</label><textarea id="f-idea" name="idea" maxlength="1000" rows="2"></textarea></div>
+              <div class="field"><label for="f-avoid">Чего избегать</label><textarea id="f-avoid" name="avoid" maxlength="800" rows="2"></textarea></div>
+              <div class="field" data-field="refs"><label for="f-refs">Ссылка на свои референсы</label><input id="f-refs" type="url" name="refs" placeholder="https://…" aria-describedby="refs-error"><p class="field__error" id="refs-error"></p></div>
+              <div class="field"><label for="f-date">Желаемая дата готовности</label><input id="f-date" type="date" name="date"></div>
+            </div>
+            <div class="field" data-field="files"><label for="f-files">Ссылка на исходники</label><small>Логотип и фирменные элементы в векторе. Точные названия шрифтов. Фото и видео от 1280 × 720.</small><input id="f-files" type="url" name="files" placeholder="https://…" aria-describedby="files-error"><p class="field__error" id="files-error"></p></div>
+          </details>
+          <div class="fields">
+            <div class="field" data-field="person">
+              <label for="f-person">Ваше имя <span class="req" aria-hidden="true">*</span></label>
+              <input id="f-person" name="person" autocomplete="name" required maxlength="120" aria-describedby="person-error">
+              <p class="field__error" id="person-error"></p>
+            </div>
+            <div class="field" data-field="contact">
+              <label for="f-contact">Телефон или email <span class="req" aria-hidden="true">*</span></label>
+              <input id="f-contact" name="contact" autocomplete="tel" required maxlength="180" placeholder="+7 7__ ___ __ __" aria-describedby="contact-error">
+              <p class="field__error" id="contact-error"></p>
+            </div>
+          </div>
+          <details class="more">
+            <summary>Требования к LED-макету</summary>
+            <p>10 секунд · без звука · 25 кадров в секунду. В брифе CC указан ориентир от 880 × 640 px. Точное разрешение и формат выгрузки подтверждаются для выбранного экрана.</p>
+            <p><b>Язык.</b> По законодательству РК реклама размещается на казахском языке, русский можно использовать параллельно. Казахский текст располагается слева или сверху и не уступает русскому по размеру и контрасту.</p>
+            <p><b>До 2 роликов на адрес.</b> Например, отдельные версии на казахском и русском. Добавить на тот же адрес третий ролик нельзя.</p>
+            <p class="muted">Крупные изображения и контрастный текст. Избегайте белого фона, мелких деталей, лишних теней и размытия. Для ИИ-ролика согласуем главный ракурс, неподвижную рамку и одно действие в кадре до анимации.</p>
+          </details>
+          <div class="field consent" data-field="consent">
+            <label class="check"><input id="f-consent" name="consent" type="checkbox" required aria-describedby="consent-error"><span>Я даю согласие ТОО «Creative City» на сбор и обработку данных из формы для ответа на мою заявку и на их передачу в WhatsApp при отправке. <a href="privacy.html" target="_blank" rel="noopener">Политика обработки персональных данных</a></span></label>
+            <p class="field__error" id="consent-error"></p>
+          </div>
+          <button class="btn btn--neon btn--wide" type="submit">Сформировать заявку в PDF</button>
+        </form>
+        <aside class="bf__sum glass" aria-labelledby="summary-title">
+          <div class="lab__dochead mono"><span>ваша заявка</span><span id="count">0</span></div>
+          <h3 class="mono bf__k" id="summary-title">формат</h3>
+          <p class="bf__format" id="summary-format">Помогите выбрать</p>
+          <h3 class="mono bf__k">референсы</h3>
+          <p class="muted" id="empty">Отмеченные примеры и детали появятся здесь. <a href="#works">Открыть примеры</a></p>
+          <div id="selected" class="picked"></div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- город: узкая лента внизу, экраны сменяют друг друга сами -->
+  <section class="s frame" id="frame" data-label="Город">
+    <div class="frame__pin">
+      <div class="frame__window" id="frameWin">
+        <img style="--f:74% 26%" decoding="async" src="assets/night-led.jpg" alt="LED-экран Creative City ночью, Аль-Фараби — Жамакаева" data-cap="LED · Аль-Фараби — Жамакаева · ночь">
+        <img style="--f:63% 35%" loading="lazy" decoding="async" src="assets/brand/led-night-025.jpg" alt="LED-экран Creative City ночью, Назарбаева — Нурлы Тау" data-cap="LED · Назарбаева — Нурлы Тау · ночь">
+        <img style="--f:64% 39%" loading="lazy" decoding="async" src="assets/649376d13afd0a95.webp" alt="LED-экран Creative City, Аль-Фараби — Esentai" data-cap="LED · Аль-Фараби — Esentai">
+        <img style="--f:74% 36%" loading="lazy" decoding="async" src="assets/acfd1a8e5ffd4e0c.webp" alt="LED-экран Creative City, Аль-Фараби — Жарокова" data-cap="LED · Аль-Фараби — Жарокова">
+        <img style="--f:64% 43%" loading="lazy" decoding="async" src="assets/635724213911cb38.webp" alt="LED-экран Creative City, Хаджимукана — Назарбаева" data-cap="LED · Хаджимукана — Назарбаева">
+        <img style="--f:56% 33%" loading="lazy" decoding="async" src="assets/842c4806c952ed76.webp" alt="LED-экран Creative City, Достык — Жолдасбекова" data-cap="LED · Достык — Жолдасбекова">
+      </div>
+      <div class="frame__count mono" id="frameCount" aria-hidden="true"><b>01</b><i>/06</i></div>
+      <div class="frame__words"><span class="frame__w">Город —</span><span class="frame__w frame__w--thin">ваша аудитория</span></div>
+      <div class="frame__cap mono" id="frameCap">LED · Аль-Фараби — Жамакаева · ночь</div>
+    </div>
+  </section>
+
+  <!-- финал -->
+  <section class="s final" id="final" data-label="Финал">
+    <h2 class="sr">От идеи до экрана.</h2>
+    <div class="final__track"><div class="final__pin">
+      <p class="final__words" aria-hidden="true"><span class="fw fw--1">От идеи</span><span class="fw fw--2">до экрана.</span></p>
+      <div class="final__float" id="slabFloat"><div class="final__slab glass" id="slab">
+        <div class="final__row mono"><span>creative city</span><span>алматы · 2026</span></div>
+        <img src="assets/brand/logo-cc-white.png" alt="Creative City" width="900" height="450">
+        <p class="final__promise">Большая реклама<br>без больших сложностей.</p>
+        <a class="btn btn--neon btn--sm" href="https://wa.me/77752020022" target="_blank" rel="noopener noreferrer">Написать в WhatsApp</a>
+      </div></div>
+    </div></div>
+    <footer class="final__foot wrap">
+      <ul class="contacts" aria-label="Контакты Creative City">
+        <li><a href="tel:+77752020022"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5h3.2l1.6 4.2-2.1 1.4a11 11 0 0 0 7.2 7.2l1.4-2.1 4.2 1.6V19a2 2 0 0 1-2 2A16.5 16.5 0 0 1 3 5.5a2 2 0 0 1 2-2Z"/></svg>+7&nbsp;775&nbsp;202&nbsp;00&nbsp;22</a></li>
+        <li><a href="https://wa.me/77752020022" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.3l-4.5 1.2Z"/><path d="M9.2 8.3c.2-.5.5-.5.8-.5h.5l1 2.2-.7.9a5 5 0 0 0 2.3 2.3l.9-.7 2.2 1v.5c0 .3 0 .6-.5.8-1 .6-2.6.4-4.5-1.5S8.6 9.3 9.2 8.3Z"/></svg>WhatsApp</a></li>
+        <li><a href="mailto:info@creativecity.kz"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>info@creativecity.kz</a></li>
+        <li><a href="https://www.instagram.com/creativecity.kz" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/></svg>Instagram</a></li>
+      </ul>
+      <nav class="final__nav mono" aria-label="Сцены">
+        <a href="#hero">01 ролик</a><a href="#tryon">02 примерка</a><a href="#formats">03 формат</a><a href="#works">04 работы</a><a href="#brief">05 заявка</a><button class="final__motion" id="motionToggle" type="button" aria-pressed="false">Отключить анимацию</button>
+      </nav>
+      <a class="final__up" href="#hero">Наверх <span aria-hidden="true">↑</span></a>
+      <div class="legal">
+        <p>ТОО «Creative City» · БИН 200940038146 · Алматы, пр. Назарбаева, 273А, 2 этаж</p>
+        <p><a href="privacy.html">Политика обработки персональных данных</a> · Информация на сайте не является публичной офертой · © 2026</p>
+      </div>
+    </footer>
+  </section>
+</main>
+
+<!-- Готовая заявка -->
+<dialog class="done" id="done" aria-labelledby="done-title">
+  <button class="done__close" type="button" id="done-close" aria-label="Закрыть">×</button>
+  <div class="done__preview"><img id="pdf-preview" alt="Первая страница заявки в PDF"></div>
+  <div class="done__body">
+    <div class="kicker"><span class="mono">(✓)</span><span class="mono">заявка собрана</span></div>
+    <h3 id="done-title" class="h2 h2--sm">Готово<span class="thin">осталось отправить</span></h3>
+    <p class="muted">Скачайте PDF и отправьте его менеджеру Creative City в WhatsApp — мы ответим и уточним детали.</p>
+    <ol class="steps">
+      <li><button class="btn btn--neon btn--wide" type="button" id="pdf-download">1 · Скачать PDF</button></li>
+      <li><a class="btn btn--wide" id="wa-send" href="https://wa.me/77752020022" target="_blank" rel="noopener noreferrer">2 · Отправить в WhatsApp</a></li>
+      <li class="note mono" id="wa-hint">pdf не прикрепится сам: в чате нажмите скрепку и выберите скачанный файл</li>
+    </ol>
+    <button class="btn btn--sm" type="button" id="pdf-share" hidden>Поделиться PDF</button>
+    <p class="note" id="status" role="status"></p>
+    <details class="more"><summary>Текст заявки</summary><textarea readonly id="result" aria-label="Текст заявки"></textarea><button class="btn btn--sm" type="button" id="copy">Скопировать текст</button></details>
+  </div>
+</dialog>
+
+<script src="src/vendor/gsap.min.js"></script>
+<script src="src/vendor/ScrollTrigger.min.js"></script>
+<script src="src/vendor/SplitText.min.js"></script>
+<script src="src/vendor/lenis.min.js"></script>
+<script src="src/examples.js"></script>
+<script src="src/pdf.js"></script>
+<script src="src/site.js"></script>
+<script src="src/scene.js"></script>
+<script src="src/analytics.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+# В репозиторий (GitHub Pages) идут только файлы сайта.
+# Исходники роликов, архив, черновики и внутренние инструкции команды остаются локально.
+assets/файлы/
+archive/
+preview/
+.claude/
+.codex/
+docs/
+scripts/
+AGENTS.md
+CLAUDE.md
+START-CLAUDE.md
+START-CODEX.md
+README.md
+*.new
+*.log
+Thumbs.db
+.DS_Store
